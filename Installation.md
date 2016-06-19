@@ -1,5 +1,3 @@
-## Installation
-
 **Requirements**
 
 Adyton currently supports only Linux-based systems with a proper C++ compiler.
