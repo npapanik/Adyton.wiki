@@ -16,10 +16,14 @@ $ ./Adyton -TRACE <contact trace> -RT <routing protocol>
 
 **List of Options**
 * [-TRACE](#contact_trace)
-* [-RT] (#routing)
-* [-CC] (#cc)
+* [-RT](#routing)
+* [-CC](#cc)
+* [](#)
+* [](#)
+* [](#)
+* [](#)
 
-```<contact trace>``` options <a id="contact_trace"></a>:
+```<contact trace>``` options <a name="contact_trace"></a>:
 
 | Contact Trace              | Arithmetic Value | String Value       |
 | -------------              | ---------------- | ------------       |
@@ -47,7 +51,7 @@ $ ./Adyton -TRACE <contact trace> -RT <routing protocol>
 | Dartmouth (2 Weeks)        | 22               | DARTMOUTH-2-WEEKS  |
 | Debugging                  | 23               | DEBUG              |
 
-```<routing protocol>``` options <a id="routing"></a>:
+```<routing protocol>``` options <a name="routing"></a>:
 
 | Routing Protocol                  | Arithmetic Value | String Value |
 | ----------------                  | ---------------- | ------------ |
@@ -69,7 +73,7 @@ $ ./Adyton -TRACE <contact trace> -RT <routing protocol>
 | Coordinated Delegation Forwarding | 16               | COORD        |
 | Optimal Routing                   | 17               | OPTIMAL      |
 
-```<congestion control mechanism>``` options <a id="cc"></a>: 
+```<congestion control mechanism>``` options <a name="cc"></a>: 
 
 | Congestion Control Mechanism | Arithmetic Value | String Value   |
 | ---------------------------- | ---------------- | ------------   |
