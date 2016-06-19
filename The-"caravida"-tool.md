@@ -2,9 +2,11 @@
 
 The "caravida" tool is a script for importing the most popular real-world contact traces into Adyton. Initially, "caravida" fetches the original trace file(s) from the web (mainly from [CRAWDAD](http://crawdad.org/)). Then, it processes the downloaded file(s) in order to make them compatible with Adyton: A Network Simulator for Opportunistic Networks.
 
+> In Adyton v1.0.0 the "caravida" tool was available under the name "import_dataset". 
+
 ####Requirements
 
-To successfully use the "caravida.sh" script the following tools must be installed.
+To successfully use the "caravida" tool the following tools must be installed.
 * gcc compiler
 * awk
 * bc
@@ -45,7 +47,7 @@ $ ./caravida.sh -gui
 
 ####Traces supported
 
-Currently, the "caravida.sh" script supports the following list of traces.
+Currently, the "caravida" tool supports the following list of traces.
 
 ---------------------------------------------
 | trace/dataset  | Estimated Execution Time |
