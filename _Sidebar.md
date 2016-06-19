@@ -6,7 +6,7 @@
 2. **HowTos**
   + [The *"caravida"* tool](https://github.com/npapanik/Adyton/wiki/The-"caravida"-tool)
   + [The *"bm2adyton"* tool](https://github.com/npapanik/Adyton/wiki/The-"bm2adyton"-tool)
-  + The *"ady"* format: user-defined traces
+  + [The *"ady"* format](https://github.com/npapanik/Adyton/wiki/The-"ady"-format)
   + Creating a new protocol
 3. **Protocol internals**
   + Direct Routing
