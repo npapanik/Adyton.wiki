@@ -13,15 +13,27 @@ $ ./Adyton -TRACE <contact trace> -RT <routing protocol>
            -PROFILE <text file> -RES_DIR <results directory> 
            -TRC_DIR <trace directory> -BATCH <batch mode>
 ```
+The default values for all parameters are listed [here](#default)
 
-**List of Options**
+**List of available options**
 * [-TRACE](#contact_trace)
 * [-RT](#routing)
 * [-CC](#cc)
-* [](#)
-* [](#)
-* [](#)
-* [](#)
+* [-SP](#sp)
+* [-DP](#dp)
+* [-DM](#dm)
+* [-OUTPUT](#output)
+* [-TRAFFIC_TYPE](#tr_type)
+* [-TRAFFIC_LOAD](#tr_load)
+* [-TTL](#ttl)
+* [-BUFFER](#buffer)
+* [-REP](#rep)
+* [-SPLIT](#split)
+* [-SEED](#seed)
+* [-PROFILE](#profile)
+* [-RES_DIR](#res_dir)
+* [-TRC_DIR](#trc_dir)
+* [-BATCH](#batch)
 
 ```<contact trace>``` options <a name="contact_trace"></a>:
 
@@ -85,7 +97,7 @@ $ ./Adyton -TRACE <contact trace> -RT <routing protocol>
 | CACC                         | 6                | CACC           |
 | CCAF                         | 7                | CCAF           |
 
-```<scheduling policy>``` options:
+```<scheduling policy>``` options <a name="sp"></a>:
 
 | Scheduling Policy | Arithmetic Value | String Value |
 | ----------------- | ---------------- | ------------ |
@@ -95,7 +107,7 @@ $ ./Adyton -TRACE <contact trace> -RT <routing protocol>
 | GRTRSort          | 4                | GRTRSORT     |
 | HNUV              | 5                | HNUV         |
 
-```<dropping policy>``` options:
+```<dropping policy>``` options <a name="dp"></a>:
 
 | Dropping Policy                      | Arithmetic Value | String Value |
 | ---------------                      | ---------------- | ------------ |
@@ -108,7 +120,7 @@ $ ./Adyton -TRACE <contact trace> -RT <routing protocol>
 | Drop Oldest - Avoid Source Packets   | 7                | SO-ASP       |
 | Drop Youngest - Avoid Source Packets | 8                | DY-ASP       |
 
-```<deletion mechanism>``` options:
+```<deletion mechanism>``` options <a name="dm"></a>:
 
 | Deletion Mechanism               | Arithmetic Value | String Value  |
 | ------------------               | ---------------- | ------------  |
@@ -118,7 +130,7 @@ $ ./Adyton -TRACE <contact trace> -RT <routing protocol>
 | Vaccine                          | 4                | VACCINE       |
 | Cataclysm                        | 5                | CATACLYSM     |
 
-```<output type>``` options:
+```<output type>``` options <a name="output"></a>:
 
 | Output Type | Arithmetic Value | String Value |
 | ----------- | ---------------- | ------------ |
@@ -128,7 +140,7 @@ $ ./Adyton -TRACE <contact trace> -RT <routing protocol>
 | Type 4      | 4                | T4           |
 | Type 5      | 5                | T5           |
 
-```<traffic type>``` options:
+```<traffic type>``` options <a name="tr_type"></a>:
 
 | Traffic Type | Arithmetic Value | String Value |
 | ------------ | ---------------- | ------------ |
@@ -137,30 +149,30 @@ $ ./Adyton -TRACE <contact trace> -RT <routing protocol>
 | Sample       | 3                | SAMPLE       |
 | Predefined   | 4                | PREDEFINED   |
 
-```<number of packets>``` is the number of packets that will be created.
+```<number of packets>``` <a name="tr_load"></a> is the number of packets that will be created.
 
-```<time to live>``` is defined as a timeout value, which specifies when a packet is no longer useful and should be deleted (if <time to live> is equal to 0, the TTL value will be infinite).
+```<time to live>``` <a name="ttl"></a> is defined as a timeout value, which specifies when a packet is no longer useful and should be deleted (if <time to live> is equal to 0, the TTL value will be infinite).
 
-```<buffer size>``` is defined as the maximum number of packets that each node can store (if <buffer size> is equal to 0, infinite buffers will be used).
+```<buffer size>``` <a name="buffer"></a> is defined as the maximum number of packets that each node can store (if <buffer size> is equal to 0, infinite buffers will be used).
 
-```<replication number>``` is the replicas of each original packet (used only for multi-copy protocols).
+```<replication number>``` <a name="rep"></a> is the replicas of each original packet (used only for multi-copy protocols).
 
-```<number of pieces>``` is the number of pieces to split the contact trace file, before uploading to memory.
+```<number of pieces>``` <a name="split"></a> is the number of pieces to split the contact trace file, before uploading to memory.
 
-```<seed number>``` is used by the pseudo-random number generator algorithm.
+```<seed number>``` <a name="seed"></a> is used by the pseudo-random number generator algorithm.
 
-```<text file>``` is the name of a text file with additional parameter arguments.
+```<text file>``` <a name="profile"></a> is the name of a text file with additional parameter arguments.
 
-```<results directory>``` is the name of the directory that will store the results of the simulation.
+```<results directory>``` <a name="res_dir"></a> is the name of the directory that will store the results of the simulation.
 
-```<trace directory>``` is the name of the directory that stores the contact trace files.
+```<trace directory>``` <a name="trc_dir"></a> is the name of the directory that stores the contact trace files.
 
-```<batch mode>``` options:
+```<batch mode>``` <a name="batch"></a> options:
 * ON = the results will not be printed
 * OFF = all the results will be printed
 
 
-**Default Settings**
+**Default Settings**<a name="default"></a>
 
 * ```<contact trace>``` = MILAN
 * ```<routing protocol>``` = DIRECT
