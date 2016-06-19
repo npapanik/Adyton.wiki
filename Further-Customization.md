@@ -1,4 +1,3 @@
-## Protocol-specific customization
 Several routing protocols get additional parameters that further control the routing behavior. For example the Delegation Forwarding protocol can be combined with a diverse range of utility metrics (LTS, ENC etc.). The following table lists all routing protocols included in Adyton that can be further customized.
 
 | Routing protocol    | extra customization | Routing protocol         | extra customization |
