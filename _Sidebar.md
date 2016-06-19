@@ -4,8 +4,9 @@
   + [Simulation parameters](https://github.com/npapanik/Adyton/wiki/Simulation-Parameters)
   + [Further customization](https://github.com/npapanik/Adyton/wiki/Further-Customization)
 2. **HowTos**
-  + Using a user-defined trace
+  + The *caravida* tool
   + The *bm2adyton* tool
+  + Creating a contact trace in ady format
   + Creating a new protocol
 3. **Protocol internals**
   + Direct Routing
