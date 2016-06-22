@@ -1,1 +1,1 @@
-[A description of user-defined trace files will reside here]
+[This will be a step by step tutorial of how to create a user-defined contact trace file readable by Adyton]
