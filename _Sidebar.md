@@ -11,3 +11,4 @@
 3. **Protocol internals**
   + [Direct Routing](https://github.com/npapanik/Adyton/wiki/Direct-Routing)
   + [Epidemic Routing](https://github.com/npapanik/Adyton/wiki/Epidemic-Routing)
+  + [PRoPHET](https://github.com/npapanik/Adyton/wiki/PRoPHET)
