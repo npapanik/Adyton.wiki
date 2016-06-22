@@ -1,4 +1,4 @@
-Protocol steps when Alice meets Bob([pdf version](https://raw.githubusercontent.com/wiki/npapanik/Adyton/pdf/epidemic.pdf)).
+Protocol steps when Alice meets Bob ([pdf version](https://raw.githubusercontent.com/wiki/npapanik/Adyton/pdf/epidemic.pdf)).
 
 [[images/epidemic.png]]
 
