@@ -10,4 +10,4 @@
   + Creating a new protocol
 3. **Protocol internals**
   + [Direct Routing](https://github.com/npapanik/Adyton/wiki/Direct-Routing)
-  + Epidemic Routing
+  + [Epidemic Routing](https://github.com/npapanik/Adyton/wiki/Epidemic-Routing)
