@@ -9,5 +9,5 @@
   + [The *"ady"* format](https://github.com/npapanik/Adyton/wiki/The-"ady"-format)
   + Creating a new protocol
 3. **Protocol internals**
-  + Direct Routing
+  + [Direct Routing](https://github.com/npapanik/Adyton/wiki/Direct-Routing)
   + Epidemic Routing
