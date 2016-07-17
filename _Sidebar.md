@@ -7,6 +7,7 @@
   + [The *"caravida"* tool](https://github.com/npapanik/Adyton/wiki/The-"caravida"-tool)
   + [The *"bm2adyton"* tool](https://github.com/npapanik/Adyton/wiki/The-"bm2adyton"-tool)
   + [The *"ady"* format](https://github.com/npapanik/Adyton/wiki/The-"ady"-format)
+  + [Adding a new protocol](https://github.com/npapanik/Adyton/wiki/Adding-a-new-protocol)
   + [Creating a new protocol](https://github.com/npapanik/Adyton/wiki/Creating-a-new-protocol)
 3. **Protocol internals**
   + [Direct Routing](https://github.com/npapanik/Adyton/wiki/Direct-Routing)
