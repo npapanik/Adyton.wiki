@@ -8,7 +8,7 @@
   + [The *"bm2adyton"* tool](https://github.com/npapanik/Adyton/wiki/The-"bm2adyton"-tool)
   + [The *"ady"* format](https://github.com/npapanik/Adyton/wiki/The-"ady"-format)
   + [Adding a new protocol](https://github.com/npapanik/Adyton/wiki/Adding-a-new-protocol)
-  + [Creating a new protocol](https://github.com/npapanik/Adyton/wiki/Creating-a-new-protocol)
+  + [Protocol implementation internals](https://github.com/npapanik/Adyton/wiki/Protocol-implementation-internals)
 3. **Protocol internals**
   + [Direct Routing](https://github.com/npapanik/Adyton/wiki/Direct-Routing)
   + [Epidemic Routing](https://github.com/npapanik/Adyton/wiki/Epidemic-Routing)
