@@ -1,3 +1,5 @@
+##Introduction
+
 Every routing protocol in Adyton consists of two files ('.h', '.cc') inside directory "src/routing". In order to implement a new routing protocol two new files should be added to the aforementioned directory. Each protocol is represented using a class that inherits from class Routing ("/src/routing/Routing.h", "/src/routing/Routing.cc). The code inside '.cc' implements all the functionality of a network node, so it contains the methods used when the node receives packets as well as the methods when the node sends packets. The basic list of methods that each new protocol needs to implement follows. Note that, most of these methods are inherited from the Routing class and can be either virtual or not.
 
 * [void NewContact(double CTime, int NID)](#newContact)
