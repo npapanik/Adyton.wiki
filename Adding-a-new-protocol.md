@@ -120,3 +120,12 @@ The final step is to update Adyton's Makefile to compile the added code included
 SOURCES_RP=$(rpPath)/Routing.cc $(rpPath)/Direct.cc $(rpPath)/Epidemic.cc $(rpPath)/Prophet.cc $(rpPath)/SimBet.cc $(rpPath)/SimBetTS.cc $(rpPath)/BubbleRap.cc $(rpPath)/SprayWait.cc $(rpPath)/LSFSpray.cc $(rpPath)/MSFSpray.cc $(rpPath)/ProphetSpray.cc $(rpPath)/LSFSprayFocus.cc $(rpPath)/CnR.cc $(rpPath)/EBR.cc $(rpPath)/Delegation.cc $(rpPath)/Optimal.cc $(rpPath)/RND_Routing.cc
 ```
 
+
+###7. Running a simulation
+
+After compiling Adyton's source code, a simulation using the new protocol can be executed by typing the following command.
+
+
+```
+$ ./Adyton -rt RND
+```
