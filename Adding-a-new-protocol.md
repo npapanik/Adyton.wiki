@@ -1,6 +1,6 @@
 ##Introduction
 
-This tutorial covers all the required steps to add a new protocol in Adyton. It is assumed that the basic C++ files ('.h','.cc') containing the protocol's functionality have already been developed. Further information on creating these files can be found in the section ["Creating a new protocol"](https://github.com/npapanik/Adyton/wiki/Creating-a-new-protocol). For illustration purposes, we use the same protocol ("RND_Routing") developed in that section.
+This tutorial covers all the required steps to add a new protocol in Adyton. It is assumed that the basic C++ files ('.h','.cc') containing the protocol's functionality have already been developed. Further information on creating these files can be found in the section ["Protocol implemenation"](https://github.com/npapanik/Adyton/wiki/Protocol-implementation). For illustration purposes, we use the same protocol ("RND_Routing") developed in that section.
 
 
 ###1. Modify "src/core/Identification"
@@ -81,7 +81,7 @@ case RND_RT:
 
 ###4. Move source files into "src/routing" directory
 
-In case that files "RND_Routing.h" and "RND_Routing.cc" (["Creating a new protocol"](https://github.com/npapanik/Adyton/wiki/Creating-a-new-protocol).) were not created inside directory "src/routing", we should move them there.
+In case that files "RND_Routing.h" and "RND_Routing.cc" (["Protocol implementation"](https://github.com/npapanik/Adyton/wiki/Protocol-implementation).) were not created inside directory "src/routing", we should move them there.
 
 
 ###5. Modify "src/routing/RoutingProtocols.h"
