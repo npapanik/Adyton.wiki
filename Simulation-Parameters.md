@@ -62,7 +62,7 @@ The default values for all parameters are listed [here](#default)
 | Debugging                  | 23               | DEBUG              |
 
 
-**From v1.0.1, Adyton supports user-defined traces. More information can be found [here](https://github.com/npapanik/Adyton/wiki/The-%22ady%22-format).**
+**From v1.1.0, Adyton supports user-defined traces. More information can be found [here](https://github.com/npapanik/Adyton/wiki/The-%22ady%22-format).**
 
 ```<routing protocol>``` options <a name="routing"></a>:
 
