@@ -217,6 +217,15 @@ void RND_Routing::Contact(double CTime, int NID)
 	return;
 }
 ```
+Since, the RND routing protocol is single-copy no deletion mechanism is needed. As a result the "Contact()" can be further simplified into the following.
+
+```cpp
+void RND_Routing::Contact(double CTime, int NID)
+{
+	SendDirectPackets(CTime,NID);
+	return;
+}
+``` 
 
 We do not want to add any functionality when a contact terminates.  
 
