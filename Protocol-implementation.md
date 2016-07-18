@@ -436,4 +436,8 @@ void RND_Routing::SendPacket(double STime, int pktID, int nHop, int RepValue)
 
 > You can directly download the source file [here](https://raw.githubusercontent.com/wiki/npapanik/Adyton/files/RND_Routing.cc).
 
+### Incorporating the "RND Routing protocol" into Adyton
+
+Full instructions of how to add the "RND_Routing.h" and "RND_Routing.cc" in Adyton can be found in section ["Adding a new protocol"](https://github.com/npapanik/Adyton/wiki/Adding-a-new-protocol).
+
 
