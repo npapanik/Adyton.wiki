@@ -13,11 +13,11 @@ All protocol functions are responsible for handling both incoming and outgoing p
 * [void SendPacket(double STime, int pktID, int nHop, int RepValue)](#sendPacket)
 
 
-### void NewContact(double CTime, int NID)<a name="newContact"></a>
+### `void NewContact(double CTime, int NID)`<a name="newContact"></a>
 
 Called when the node comes in contact with another network node. The arguments include the current simulation time (`CTime`) and the ID of the node in contact (`NID`). In fact, this is the initialization point of each contact.
 
-### void Contact(double CTime, int NID)<a name="contact"></a>
+### `void Contact(double CTime, int NID)`<a name="contact"></a>
 
 Called when the node comes in contact with another node. However, it differs from `NewContact()` on the contact type. More specifically, in this case, the contact is not a new one in the sense that there was a previous contact between the same nodes which has not been terminated yet. This method is required as many trace files contain multiple contacts between the same pair of nodes that have time overlaps. We have tried to eliminate these overlaps during trace processing. However, some exceptions do exist. Again, the same arguments as in `NewContact()` are provided. 
 
@@ -30,15 +30,15 @@ Called when the node comes in contact with another node. However, it differs fro
 
 **Note 3:** Usually, when a contact with another node is detected, the node triggers the deletion mechanism. Then, the node attempts to send all packets that are destined to the node in contact. For the latter case, already implemented methods exist inside the `Routing` class, e.g., `SendDirectSummary()` and `SendDirectPackets()`. 
 
-### void ContactRemoved(double CTime, int NID)<a name="contactRemoved"></a>
+### `void ContactRemoved(double CTime, int NID)`<a name="contactRemoved"></a>
 
 Called when the contact between two nodes is terminated. The simulation time (`CTime`) and the ID of the node in contact compose the method's arguments (`NID`).
 
-### void AfterDirectTransfers(double CTime, int NID)<a name="afterDirect"></a>
+### `void AfterDirectTransfers(double CTime, int NID)`<a name="afterDirect"></a>
 
 Called after the transfer of direct packets (triggered by `Contact()` method) completes. In cases that `Contact()` never initiates the transfer of direct packets this method will never be executed. However, most protocols in Adyton implement this method.
 
-### void recv(double rTime, int pktID)<a name="recv"></a>
+### `void recv(double rTime, int pktID)`<a name="recv"></a>
 
 Handles the incoming packets received by the node. Packets can be of multiple types, so usually this method detects the packet type and calls the corresponding method to handle them. In the current implementation, the `recv()` method should also handle some specific packet types required by the deletion mechanism and transfer of direct packets. This is achieved  using the following code.
 
@@ -113,11 +113,11 @@ The code above calls a different method depending on the packet type. Most of th
 
 > Adyton supports a plethora of packet types defined in `src/core/Packet.cc`. A new protocol can directly use any subset of them as well as define new ones.
 
-### void ReceptionData(Header* hd, Packet* pkt, int PID, double CurrentTime, int RealID)<a name="receptionData"></a>
+### `void ReceptionData(Header* hd, Packet* pkt, int PID, double CurrentTime, int RealID)`<a name="receptionData"></a>
 
 Handles the reception of data packets. In most cases, the functionality of `ReceptionData()` includes storing incoming data packets and updating the simulation statistics. An incoming data packet can also come from the application layer of the node meaning that it has just been created. To distinguish this kind of packets the following convention is used. The packet's source node is set to current node's ID, while the previous hop node field is set to `-1`.  
 
-### void SendPacket(double STime, int pktID, int nHop, int RepValue)<a name="sendPacket"></a>
+### `void SendPacket(double STime, int pktID, int nHop, int RepValue)`<a name="sendPacket"></a>
 
 Sends packets to other network nodes. To accomplish this task it interacts with other components of Adyton, such as `Packet Pool`, `MAC layer` etc.
 
