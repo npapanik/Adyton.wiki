@@ -132,7 +132,7 @@ In the following, we present a step-by-step example displaying the implementatio
 
 ### Creating "RND_Routing.h"
 
-First, the header file for the new protocol should be created containing the class declaration and its methods. Note that, the new class (``RND_Routing`) inherits the `Routing` class.
+First, the header file for the new protocol should be created containing the class declaration. Note that, the new class (`RND_Routing`) inherits the `Routing` class.
 
 ```cpp
 #include <stdio.h>
@@ -165,7 +165,7 @@ private:
 
 ### Creating "RND_Routing.cc"
 
-The first step is to add the constructor/destructor of our new class. Since the RND's functionality is relatively simple, we only initialize the "rand()" function.
+After creating `RND_Routing.cc`, we add the constructor/destructor of our new class. Due to RND's simplicity, we only need to initialize the `rand()` function.
 
 ```cpp
 #ifndef RND_ROUTING_H
@@ -188,7 +188,7 @@ RND_Routing::~RND_Routing()
 
 ```
 
-When detecting a new contact (either new or one with an existing node in contact) the proper methods for deletion mechanisms are called. Furthermore, the transfer of packets for direct delivery (node in contact is the destination for some packets) is scheduled. Note that after the execution of these methods the "AfterDirectTransfers()" method will be the one called next.
+When detecting a new contact (either new or one with an existing node in contact) the proper methods for deletion mechanisms are called. Furthermore, the transfer of packets for direct delivery (node in contact is the destination for some packets) is scheduled. After the execution of these methods `AfterDirectTransfers()` will be called.
 
 ```cpp
 void RND_Routing::Contact(double CTime, int NID)
@@ -219,7 +219,8 @@ void RND_Routing::Contact(double CTime, int NID)
 	return;
 }
 ```
-Since, the RND routing protocol is single-copy no deletion mechanism is needed. As a result the "Contact()" can be further simplified into the following.
+
+Since, the RND protocol is single-copy no deletion mechanism is needed. As a result `Contact()` can be simplified into the following.
 
 ```cpp
 void RND_Routing::Contact(double CTime, int NID)
@@ -229,7 +230,7 @@ void RND_Routing::Contact(double CTime, int NID)
 }
 ``` 
 
-We do not want to add any functionality when a contact terminates.  
+No functionality is required when a contact terminates.  
 
 ```cpp
 void RND_Routing::ContactRemoved(double CTime, int NID)
@@ -239,7 +240,7 @@ void RND_Routing::ContactRemoved(double CTime, int NID)
 
 ```
 
-The protocol's core functionality resides inside the "AfterDirectTransfers()" method. At this point, the deletion mechanism information has been updated successfully and the transfer of direct packets has been completed. Initially, the node gets all packets that reside in its buffer and are not destined to the node in contact. Then, each packet is probabilistically added in the scheduler component of Adyton for transmission. In particular, a packet is added on the scheduler with probability equal to 40%. Finally, after scheduling is applied the chosen packets are transmitted to the node in contact using the "SendPacket()" method and deleted from current node's buffer.
+The protocol's core functionality is implemented in `AfterDirectTransfers()`. At this point, the deletion mechanism information has been updated successfully and the transfer of direct packets has been completed. Initially, the node gets all packets that reside in its buffer and are not destined to the node in contact. Then, each packet is probabilistically added in the scheduler for transmission. More specifically, a packet is considered for transmission with probability equal to 40%. After scheduling is applied the chosen packets are transmitted to the node in contact using `SendPacket()` and deleted from the buffer of the current node.
 
 ```cpp
 void RND_Routing::AfterDirectTransfers(double CTime, int NID)
@@ -278,7 +279,7 @@ void RND_Routing::AfterDirectTransfers(double CTime, int NID)
 
 ```
 
-Our routing protocol does not use additional packet types other than data packets and basic packets required by the deletion mechanism and direct transfer. As a result, the "recv()" method is rather basic.
+RND protocol does not use additional packet types other than data packets and basic packet types required by deletion mechanism and direct transfer. As a result, `recv()` is rather basic.
 
 ```cpp
 void RND_Routing::recv(double rTime, int pktID)
@@ -347,7 +348,7 @@ void RND_Routing::recv(double rTime, int pktID)
 }
 ```
 
-To handle the data packets our protocol implements the "ReceptionData()" method. For each incoming packet this method updates statistics, does garbage collection and stores the packet inside the receiver's buffer. Note that, if the received packet was originated at the current node and the "next hop" flag inside its header is equal to "-1" then the packet comes from the application layer of the current node. That means this packet was generated by Adyton's traffic generator and it is the first time it is inserted in the simulation. In this situation, the packet is stored inside the node's buffer waiting for a forwarding opportunity to arise through node's contact with other nodes.
+Data packets of the RND protocol are handled in `ReceptionData()`. For each incoming packet this method updates statistics, runs garbage collection and stores the packet. In case the packet comes from the application layer it is stored inside the node's buffer waiting for a forwarding opportunity to arise through future contacts with other nodes.
 
 ```cpp
 void RND_Routing::ReceptionData(Header* hd, Packet* pkt, int PID, double CurrentTime, int RealID)
@@ -409,7 +410,7 @@ void RND_Routing::ReceptionData(Header* hd, Packet* pkt, int PID, double Current
 }
 ```
 
-Finally, the "SendPacket()" interacts with other components of Adyton, such as Packet Poool and MAC layer, in order to send the packet to the node in contact. Its implementation is similar to all other protocols included in Adyton. Usually, this method differentiates between single-copy and multi-copy routing protocols.
+Finally, `SendPacket()` interacts with other components of Adyton, such as Packet Pool and MAC layer, in order to send one packet to the node in contact. Its implementation is similar to all other protocols included in Adyton. Usually, this method differentiates between single-copy and multi-copy routing protocols.
 
 ```cpp
 void RND_Routing::SendPacket(double STime, int pktID, int nHop, int RepValue)
@@ -453,11 +454,12 @@ void RND_Routing::SendPacket(double STime, int pktID, int nHop, int RepValue)
 
 > You can directly download the source file [here](https://raw.githubusercontent.com/wiki/npapanik/Adyton/files/RND_Routing.cc).
 
-### Incorporating the "RND Routing protocol" into Adyton
+### Incorporating the RND protocol into Adyton
 
-Full instructions on how to add the "RND_Routing.h" and "RND_Routing.cc" in Adyton can be found in section ["Adding a new protocol"](https://github.com/npapanik/Adyton/wiki/Adding-a-new-protocol).
+Full instructions on how to add the `RND_Routing.h` and `RND_Routing.cc` in Adyton can be found in section ["Adding a new protocol"](https://github.com/npapanik/Adyton/wiki/Adding-a-new-protocol).
 
-Then, a simulation using the new protocol can be executed by typing the following command.
+After that, a simulation using RND protocol can be executed by typing the following command.
+
 ```
 $ ./Adyton -rt RND
 ```
