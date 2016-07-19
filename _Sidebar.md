@@ -6,7 +6,7 @@
   + [Further customization](https://github.com/npapanik/Adyton/wiki/Further-Customization)
 3. **HowTos**
   + [Protocol implementation](https://github.com/npapanik/Adyton/wiki/Protocol-implementation)
-  + [Adding a new protocol](https://github.com/npapanik/Adyton/wiki/Adding-a-new-protocol)
+  + [Protocol integration](https://github.com/npapanik/Adyton/wiki/Protocol-integration)
   + [The *"caravida"* tool](https://github.com/npapanik/Adyton/wiki/The-caravida-tool)
   + [The *"bm2adyton"* tool](https://github.com/npapanik/Adyton/wiki/The-bm2adyton-tool)
   + [The *"ady"* format](https://github.com/npapanik/Adyton/wiki/The-ady-format)
