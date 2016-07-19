@@ -1,8 +1,8 @@
 ##Introduction
 
-Every routing protocol in Adyton consists of two files ('.h', '.cc') which reside inside directory "src/routing". In order to implement a new routing protocol, the first thing is to create these two files. Each protocol in Adyton consists of a class that inherits the Routing class ("/src/routing/Routing.h", "/src/routing/Routing.cc). The header file '.h' contains the class declaration, while the '.cc' file contains the source code that implements all protocol's functions.   
+Each routing protocol in Adyton consists of two files (`.h`, `.cc`) located in `src/routing`. The first thing when implementing a new routing protocol is to create these files. Every protocol corresponds to a class that inherits the `Routing` class (`/src/routing/Routing.h`, `/src/routing/Routing.cc`). The header file contains the class declaration, while the `.cc` file contains the source code that implements all protocol's functions.   
 
-The methods implemented inside the '.cc' file should handle both incoming and outgoing packets. The following list contains the fundamental methods that each protocol should implement. Most of them are inherited from the Routing class and can be either virtual or not.
+All protocol functions are responsible for handling both incoming and outgoing packets to/from a node. The following is a list of the fundamental methods that each protocol should implement. Most of them are inherited from the `Routing` class and can be either virtual or not.
 
 * [void NewContact(double CTime, int NID)](#newContact)
 * [void Contact(double CTime, int NID)](#contact)
@@ -15,33 +15,32 @@ The methods implemented inside the '.cc' file should handle both incoming and ou
 
 ### void NewContact(double CTime, int NID)<a name="newContact"></a>
 
-This method is called when the node comes in contact with another network node. The arguments include the current simulation time (CTime) and the ID of the node in contact (NID). In fact, this is the initialization point of each contact.
+Called when the node comes in contact with another network node. The arguments include the current simulation time (`CTime`) and the ID of the node in contact (`NID`). In fact, this is the initialization point of each contact.
 
 ### void Contact(double CTime, int NID)<a name="contact"></a>
 
-This method is also called when the node comes in contact with another node. However, it differs from "NewContact()" on the contact type. More specifically, in this case, the contact is not a new one in the sense that there was a previous contact between the same nodes which has not been terminated yet. This method is required as many trace files contain multiple contacts between the same pair of nodes that have time overlaps. We have tried to eliminate these overlaps during trace processing. However, some exceptions do exist. Again, the same arguments as in "NewContact()" are provided. 
+Called when the node comes in contact with another node. However, it differs from `NewContact()` on the contact type. More specifically, in this case, the contact is not a new one in the sense that there was a previous contact between the same nodes which has not been terminated yet. This method is required as many trace files contain multiple contacts between the same pair of nodes that have time overlaps. We have tried to eliminate these overlaps during trace processing. However, some exceptions do exist. Again, the same arguments as in `NewContact()` are provided. 
 
-**Note 3:** In most protocols, "NewContact()" and "Contact()" have the same functionality. Usually, "NewContact()" just calls "Contact()" or vice versa.
+**Note 3:** In most protocols, `NewContact()` and `Contact()` have the same functionality. Usually, `NewContact()` just calls `Contact()` or vice versa.
 
 **Note 2:** Adyton assumes that all contacts loaded from the real world trace are bidirectional. As a result, for each contact between nodes A and B in the trace file the following methods are triggered.
 
- 1. First, "NewContact()" at node A
- 2. Then, after "ContactRemoved()" is executed at node A, "NewContact()" is triggered at node B
+ 1. First, `NewContact()` at node A
+ 2. Then, after `ContactRemoved()` is executed at node A, `NewContact()` is triggered at node B
 
-
-**Note 3:** Usually, when a contact with another node is detected, the node triggers the deletion mechanism. Then, the node attempts to send all packets that are destined to the node in contact. For the latter case, already implemented methods exist inside the Routing class, e.g., "SendDirectSummary()" and "SendDirectPackets()". 
+**Note 3:** Usually, when a contact with another node is detected, the node triggers the deletion mechanism. Then, the node attempts to send all packets that are destined to the node in contact. For the latter case, already implemented methods exist inside the `Routing` class, e.g., `SendDirectSummary()` and `SendDirectPackets()`. 
 
 ### void ContactRemoved(double CTime, int NID)<a name="contactRemoved"></a>
 
-This method is called when the contact between two nodes is terminated. The simulation time (CTime) and the ID of the node in contact are provided as arguments (NID).
+Called when the contact between two nodes is terminated. The simulation time (`CTime`) and the ID of the node in contact compose the method's arguments (`NID`).
 
 ### void AfterDirectTransfers(double CTime, int NID)<a name="afterDirect"></a>
 
-This method is called after the transfer of direct packets (triggered by "Contact()" method) is completed. In cases that "Contact()" method never triggers the transfer of direct packets this method will never be executed. Such a case is the "Direct Routing" protocol. However, most protocols included in Adyton implement this method.
+Called after the transfer of direct packets (triggered by `Contact()` method) completes. In cases that `Contact()` never initiates the transfer of direct packets this method will never be executed. However, most protocols in Adyton implement this method.
 
 ### void recv(double rTime, int pktID)<a name="recv"></a>
 
-This method handles the incoming packets received by the node. Packets have multiple types, so usually this method detects the packet type and calls the corresponding method to handle them. In the current implementation, the "recv()" method must handle some specific packet types required by the deletion mechanism and the methods that transfer direct packets. In future releases, this requirement can be lifted. However, in the current release, this method should contain the above code snippet.
+Handles the incoming packets received by the node. Packets can be of multiple types, so usually this method detects the packet type and calls the corresponding method to handle them. In the current implementation, the `recv()` method should also handle some specific packet types required by the deletion mechanism and transfer of direct packets. This is achieved  using the following code.
 
 ```cpp
 void NewRoutingProtocol::recv(double rTime, int pktID)
@@ -110,29 +109,30 @@ void NewRoutingProtocol::recv(double rTime, int pktID)
 }
 ```
 
-For each packet type included in the above code snippet the proper methods are called. Most methods have been already implemented inside the Routing class ("src/routing/Routing.cc") except the "ReceptionData()" method which handles the data packets and will be implemented by the new protocol.
+The code above calls a different method depending on the packet type. Most of these methods have been already implemented inside the `Routing` class (`src/routing/Routing.cc``). The only exception stands for `ReceptionData()` which handles the data packets and should be implemented by the new protocol.
 
-> Adyton supports a plethora of packet types defined in "src/core/Packet.cc". A new protocol can directly use any subset of the already implemented types as well as define new ones.
+> Adyton supports a plethora of packet types defined in `src/core/Packet.cc`. A new protocol can directly use any subset of them as well as define new ones.
 
 ### void ReceptionData(Header* hd, Packet* pkt, int PID, double CurrentTime, int RealID)<a name="receptionData"></a>
 
-This method handles the reception of data packets. In most cases, "ReceptionData()" stores the incoming data packet into the node's buffer and update statistics. A received data packet can also come from the application layer of the node meaning that the current node has just created the packet. This type of data packets are distinguished using flags in their header. More specifically, the flag corresponding to packet's source node contains current node's ID and the flag corresponding to the previous hop node equals to "-1".  
+Handles the reception of data packets. In most cases, the functionality of `ReceptionData()` includes storing incoming data packets and updating the simulation statistics. An incoming data packet can also come from the application layer of the node meaning that it has just been created. To distinguish this kind of packets the following convention is used. The packet's source node is set to current node's ID, while the previous hop node field is set to `-1`.  
 
 ### void SendPacket(double STime, int pktID, int nHop, int RepValue)<a name="sendPacket"></a>
 
-This method sends packets to other network nodes. To accomplish this task it interacts with other components of Adyton, such as Packet Poool, MAC layer etc.
-
+Sends packets to other network nodes. To accomplish this task it interacts with other components of Adyton, such as `Packet Pool`, `MAC layer` etc.
 
 ##Implementing the RND Routing protocol (step-by-step example)
 
-We also present a step-by-step example of implementing a new simple routing protocol, called RND Routing. During each contact, nodes exchange their packets according to a predefined probability. The following diagram depicts the RND's steps when Alice meets Bob ([pdf version](https://raw.githubusercontent.com/wiki/npapanik/Adyton/pdf/RND.pdf)).
+In the following, we present a step-by-step example displaying the implementation of a rather simple protocol, called `RND Routing`. According to this protocol, during a contact, the meeting nodes exchange their packets based on a predefined probability as depicted in the following diagram ([pdf version].
+
+(https://raw.githubusercontent.com/wiki/npapanik/Adyton/pdf/RND.pdf)).
 
 [[images/RND.png]]
 > Diagram was generated using [js-sequence-diagrams](https://bramp.github.io/js-sequence-diagrams/).
 
 ### Creating "RND_Routing.h"
 
-First, the header file for the new protocol should be created containing the class declaration and its methods. Note that, the new class ("RND_Routing") inherits the Routing class.
+First, the header file for the new protocol should be created containing the class declaration and its methods. Note that, the new class (``RND_Routing`) inherits the `Routing` class.
 
 ```cpp
 #include <stdio.h>
