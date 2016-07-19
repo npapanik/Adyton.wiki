@@ -456,7 +456,7 @@ void RND_Routing::SendPacket(double STime, int pktID, int nHop, int RepValue)
 
 ### Incorporating the RND protocol into Adyton
 
-Full instructions on how to add the `RND_Routing.h` and `RND_Routing.cc` in Adyton can be found in section ["Adding a new protocol"](https://github.com/npapanik/Adyton/wiki/Adding-a-new-protocol).
+Full instructions on how to add the `RND_Routing.h` and `RND_Routing.cc` in Adyton can be found in section ["Protocol integration"](https://github.com/npapanik/Adyton/wiki/Protocol-integration).
 
 After that, a simulation using RND protocol can be executed by typing the following command.
 
