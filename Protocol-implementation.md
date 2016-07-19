@@ -1,6 +1,8 @@
 ##Introduction
 
-Every routing protocol in Adyton consists of two files ('.h', '.cc') inside directory "src/routing". In order to implement a new routing protocol two new files should be added to the aforementioned directory. Each protocol is represented using a class that inherits class Routing ("/src/routing/Routing.h", "/src/routing/Routing.cc). The code inside '.cc' implements all the functionality of a network node, so should contain the methods used when the node receives packets as well as the corresponding methods used when the node operates as sender. The following list of methods should be implemented by each new protocol. Most of them are inherited from the Routing class and can be either virtual or not.
+Every routing protocol in Adyton consists of two files ('.h', '.cc') which reside inside directory "src/routing". In order to implement a new routing protocol, the first thing is to create these two files. Each protocol in Adyton consists of a class that inherits the Routing class ("/src/routing/Routing.h", "/src/routing/Routing.cc). The header file '.h' contains the class declaration, while the '.cc' file contains the source code that implements all protocol's functions.   
+
+The methods implemented inside the '.cc' file should handle both incoming and outgoing packets. The following list contains the fundamental methods that each protocol should implement. Most of them are inherited from the Routing class and can be either virtual or not.
 
 * [void NewContact(double CTime, int NID)](#newContact)
 * [void Contact(double CTime, int NID)](#contact)
@@ -13,21 +15,21 @@ Every routing protocol in Adyton consists of two files ('.h', '.cc') inside dire
 
 ### void NewContact(double CTime, int NID)<a name="newContact"></a>
 
-This method is called when the node comes in contact with another node. The arguments include the current simulation time (CTime) and the ID of the node in contact (NID). In fact, this is the initialization point of each contact. 
+This method is called when the node comes in contact with another network node. The arguments include the current simulation time (CTime) and the ID of the node in contact (NID). In fact, this is the initialization point of each contact.
 
 ### void Contact(double CTime, int NID)<a name="contact"></a>
 
-This method is called when the node comes in contact with another node, but the two nodes have been already in contact (in other words, the previous contact has not been terminated yet). Again, the same arguments are provided. This method is required as many trace files include multiple contacts between the same pair of nodes that have time overlaps. We have tried to eliminate these overlaps during trace processing. However, some exceptions do exist.
+This method is also called when the node comes in contact with another node. However, it differs from "NewContact()" on the contact type. More specifically, in this case, the contact is not a new one in the sense that there was a previous contact between the same nodes which has not been terminated yet. This method is required as many trace files contain multiple contacts between the same pair of nodes that have time overlaps. We have tried to eliminate these overlaps during trace processing. However, some exceptions do exist. Again, the same arguments as in "NewContact()" are provided. 
 
-* In most protocols, "NewContact()" and "Contact()" have the same functionality. Usually, "NewContact()" just calls "Contact()" or vice versa.
+**Note 3:** In most protocols, "NewContact()" and "Contact()" have the same functionality. Usually, "NewContact()" just calls "Contact()" or vice versa.
 
-* Note that, Adyton assumes that all contacts loaded from the real world trace are bidirectional. As a result, for each contact between nodes A and B in the trace file the following methods are triggered.
+**Note 2:** Adyton assumes that all contacts loaded from the real world trace are bidirectional. As a result, for each contact between nodes A and B in the trace file the following methods are triggered.
 
  1. First, "NewContact()" at node A
  2. Then, after "ContactRemoved()" is executed at node A, "NewContact()" is triggered at node B
 
 
-* Usually, when a contact with another node is detected, node triggers the deletion mechanism. Then, the node tries to send (to the node in contact) all packets that are destined to it. For the latter case, already implemented methods exist inside the Routing class, e.g., "SendDirectSummary()" and "SendDirectPackets()". 
+**Note 3:** Usually, when a contact with another node is detected, the node triggers the deletion mechanism. Then, the node attempts to send all packets that are destined to the node in contact. For the latter case, already implemented methods exist inside the Routing class, e.g., "SendDirectSummary()" and "SendDirectPackets()". 
 
 ### void ContactRemoved(double CTime, int NID)<a name="contactRemoved"></a>
 
