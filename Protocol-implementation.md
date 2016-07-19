@@ -109,7 +109,7 @@ void NewRoutingProtocol::recv(double rTime, int pktID)
 }
 ```
 
-The code above calls a different method depending on the packet type. Most of these methods have been already implemented inside the `Routing` class (`src/routing/Routing.cc``). The only exception stands for `ReceptionData()` which handles the data packets and should be implemented by the new protocol.
+The code above calls a different method depending on the packet type. Most of these methods have been already implemented inside the `Routing` class (`src/routing/Routing.cc`). The only exception stands for `ReceptionData()` which handles the data packets and should be implemented by the new protocol.
 
 > Adyton supports a plethora of packet types defined in `src/core/Packet.cc`. A new protocol can directly use any subset of them as well as define new ones.
 
@@ -123,7 +123,7 @@ Sends packets to other network nodes. To accomplish this task it interacts with 
 
 ##Implementing the RND Routing protocol (step-by-step example)
 
-In the following, we present a step-by-step example displaying the implementation of a rather simple protocol, called `RND Routing`. According to this protocol, during a contact, the meeting nodes exchange their packets based on a predefined probability as depicted in the following diagram ([pdf version].
+In the following, we present a step-by-step example displaying the implementation of a rather simple protocol, called `RND Routing`. According to this protocol, the meeting nodes exchange their packets based on a predefined probability as depicted in the following diagram ([pdf version].
 
 (https://raw.githubusercontent.com/wiki/npapanik/Adyton/pdf/RND.pdf)).
 
