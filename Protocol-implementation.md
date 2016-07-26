@@ -191,6 +191,13 @@ RND_Routing::~RND_Routing()
 When detecting a new contact (either new or one with an existing node in contact) the proper methods for deletion mechanisms are called. Furthermore, the transfer of packets for direct delivery (node in contact is the destination for some packets) is scheduled. After the execution of these methods `AfterDirectTransfers()` will be called.
 
 ```cpp
+void RND_Routing::NewContact(double CTime, int NID)
+{
+	//just call Contact() - do not differentiate new from existing contacts 
+	Contact(CTime, NID);
+	return;
+}
+
 void RND_Routing::Contact(double CTime, int NID)
 {
 	// Apply Deletion Method operations first if needed
