@@ -21,7 +21,7 @@ Called when the node comes in contact with another network node. The arguments i
 
 Called when the node comes in contact with another node. However, it differs from `NewContact()` on the contact type. More specifically, in this case, the contact is not a new one in the sense that there was a previous contact between the same nodes which has not been terminated yet. This method is required as many trace files contain multiple contacts between the same pair of nodes that have time overlaps. We have tried to eliminate these overlaps during trace processing. However, some exceptions do exist. Again, the same arguments as in `NewContact()` are provided. 
 
-**Note 3:** In most protocols, `NewContact()` and `Contact()` have the same functionality. Usually, `NewContact()` just calls `Contact()` or vice versa.
+**Note 1:** In most protocols, `NewContact()` and `Contact()` have the same functionality. Usually, `NewContact()` just calls `Contact()` or vice versa.
 
 **Note 2:** Adyton assumes that all contacts loaded from the real world trace are bidirectional. As a result, for each contact between nodes A and B in the trace file the following methods are triggered.
 
