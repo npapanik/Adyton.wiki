@@ -21,3 +21,6 @@ For example, the above command displays the available parameters for the "-trace
 ```
 $ ./Adyton -h <trace>
 ```
+
+
+> Before running a simulation you need to download the appropriate traces/datasets from the Internet. If you skip this step, Adyton automatically invokes the [caravida tool](https://github.com/npapanik/Adyton/wiki/The-caravida-tool) (during runtime) trying to download the required trace. The [caravida tool](https://github.com/npapanik/Adyton/wiki/The-caravida-tool) may ask for your [CRAWDAD](http://www.crawdad.org/) credentials that can be acquired for free by [joining CRAWDAD](http://crawdad.org/joinup.html). 
