@@ -19,7 +19,7 @@ $ ./Adyton -h <parameter>
 For example, the above command displays the available parameters for the "-trace" option.
 
 ```
-$ ./Adyton -h <trace>
+$ ./Adyton -h trace
 ```
 
 
