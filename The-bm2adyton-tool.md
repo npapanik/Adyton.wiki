@@ -2,7 +2,7 @@
 
 The "bm2adyton" tool is a script that converts [BonnMotion scenarios](http://bonnmotion.net) into trace files consisting of contacts in "ady" format which is readable by the Adyton simulator.
 
-> BonnMotion is a Java software which creates and analyzes mobility scenarios and is most commonly used as a tool for the investigation of mobile ad hoc network characteristics.
+> BonnMotion is a Java software which creates and analyzes mobility scenarios and is commonly used as a tool for the investigation of mobile ad hoc network characteristics.
 
 ####Requirements
 
