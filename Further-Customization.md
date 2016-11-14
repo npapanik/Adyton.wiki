@@ -18,4 +18,4 @@ $ ./Adyton -PROFILE <path_to_a_text_file>
 ```
 The `-PROFILE` option is always associated with an argument ("path_to_a_text_file") pointing to a simple text file. This text file contains the required additional parameters in a two column format representation. The first column describes the parameter’s ID, while the second column contains the corresponding parameter's value. The two columns must be separated using a tab or a space delimiter.
 
-[A list with all protocol-specific parameters is coming shortly]
+A list with all protocol-specific parameters can be found [here](https://github.com/npapanik/Adyton/wiki/List-of-Protocol-specific-parameters).
