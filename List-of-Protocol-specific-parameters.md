@@ -1,6 +1,6 @@
 [This page is under construction. Frequent updates are expected.]
 
-This page contains a list of protocol specific parameters that can be used for a more detailed customization through the -PROFILE option.
+This page contains a list of protocol specific parameters that can be used for a more detailed customization through the `-PROFILE` option.
  
 ## PRoPHET
 | Parameter ID      | Valid Values      | Default Value | Description                                                      |
