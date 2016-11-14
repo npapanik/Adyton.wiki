@@ -9,4 +9,4 @@
 | DPT_beta          | 0-1               |               | Determines beta value                                            |
 | DPT_gamma         | 0-1               |               | Determines gamma value                                           |
 | DPT_delta         | 0-1               |               | Determines delta value                                           |
-| DPT_agingTimeUnit | >0                |               | Determines the aging time unit                                   |
+| DPT_agingTimeUnit | >0                |               | Determines the time unit used for aging the contribution of past contacts to the calculation of the contact probability |
