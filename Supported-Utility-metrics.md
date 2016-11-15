@@ -6,8 +6,9 @@ A utility metric may be either destination dependent (DD), i.e. depend on packet
 
 This is a destination dependent metric with values in [0, 1]. It is calculated as 1/(1 + LastTime), where LastTime is the elapsed time since the last contact with the destination. More information about this utility metric can be found [here](http://dx.doi.org/10.1109/TMC.2008.172).
 
-## LastContact
- 
+## LastContact (DI)
+
+Similar with LTS but destination independent with values in [0, 1]. It is calculated as 1/(1 + LastTime), where LastTime is the elapsed time since the last contact with any node.
 
 ## DestEnc (DD): Destination Encounters
 
