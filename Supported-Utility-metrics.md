@@ -42,3 +42,5 @@ This metric is used by the SimBet protocol and is a combination of  Ego Betweenn
 This metric is used by the SimBetTS protocol. More information can be found [here](http://dx.doi.org/10.1109/TMC.2008.161).
 
 ## Prophet (DD)
+
+This is a destination dependent metric used by the PRoPHET algorithm. More information can be found [here](https://datatracker.ietf.org/doc/rfc6693/).
