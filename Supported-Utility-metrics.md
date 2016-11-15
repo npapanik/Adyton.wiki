@@ -27,14 +27,18 @@ Social Pressure Metric is a destination dependent metric that captures the frien
 
 ## Bet (DI): Ego Betweenness Centrality
 
-Betweenness Centrality is a destination independent metric that measures to what extend the node lies on the shortest paths from all nodes to all other. The distributed version of this utility, i.e. Ego Betweenness, is calculated using the local contact graph (i.e., ego network) of each node.
+Betweenness Centrality is a destination independent metric that measures to what extend the node lies on the shortest paths from all nodes to all other. The distributed version of this utility, i.e. Ego Betweenness, is calculated using the local contact graph (i.e., ego network) of each node. More information can be found [here](http://dx.doi.org/10.1145/1288107.1288113).
 
 ## Sim (DD): Ego Similarity
 
+Similary is a destination dependent metric that measures the number of neighbors that two nodes share. The metric is calculated using the local contact graph (i.e., ego network) of each node. More information can be found [here](http://dx.doi.org/10.1145/1288107.1288113).
+
 ## SimBet metric (DD & DI)
 
-This metric is used by the SimBet protocol and is a combination of  Ego Betweenness Centrality and Ego Similarity. More information can be found here .
+This metric is used by the SimBet protocol and is a combination of  Ego Betweenness Centrality and Ego Similarity. More information can be found [here](http://dx.doi.org/10.1145/1288107.1288113).
 
 ## SimBetTS (DD & DI)
+
+This metric is used by the SimBetTS protocol. More information can be found [here](http://dx.doi.org/10.1109/TMC.2008.161).
 
 ## Prophet (DD)
