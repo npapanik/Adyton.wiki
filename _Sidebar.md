@@ -5,6 +5,7 @@
   + [Simulation parameters](https://github.com/npapanik/Adyton/wiki/Simulation-Parameters)
   + [Further customization](https://github.com/npapanik/Adyton/wiki/Further-Customization)
   + [List of protocol specific parameters](https://github.com/npapanik/Adyton/wiki/List-of-Protocol-specific-parameters)
+  + [Supported Utility metrics](https://github.com/npapanik/Adyton/wiki/Supported-Utility-metrics)
 3. **HowTos**
   + [Protocol implementation](https://github.com/npapanik/Adyton/wiki/Protocol-implementation)
   + [Protocol integration](https://github.com/npapanik/Adyton/wiki/Protocol-integration)
