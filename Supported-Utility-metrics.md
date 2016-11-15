@@ -8,7 +8,7 @@ This is a destination dependent metric with values in [0, 1]. It is calculated a
 
 ## LastContact (DI)
 
-Similar with LTS but destination independent with values in [0, 1]. It is calculated as 1/(1 + LastTime), where LastTime is the elapsed time since the last contact with any node.
+The destination independent version of LTS. It is calculated as 1/(1 + LastTime), where LastTime is the elapsed time since the last contact with any node.
 
 ## DestEnc (DD): Destination Encounters
 
