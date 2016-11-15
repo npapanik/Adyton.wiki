@@ -37,10 +37,10 @@ Similary is a destination dependent metric that measures the number of neighbors
 
 This metric is used by the SimBet protocol and is a combination of  Ego Betweenness Centrality and Ego Similarity. More information can be found [here](http://dx.doi.org/10.1145/1288107.1288113).
 
-## SimBetTS (DD & DI)
+## SimBetTS metric (DD & DI)
 
 This metric is used by the SimBetTS protocol. More information can be found [here](http://dx.doi.org/10.1109/TMC.2008.161).
 
-## Prophet (DD)
+## Prophet metric (DD)
 
 This is a destination dependent metric used by the PRoPHET algorithm. More information can be found [here](https://datatracker.ietf.org/doc/rfc6693/).
