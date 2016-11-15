@@ -15,16 +15,16 @@ This page contains a list of protocol specific parameters that can be used for a
 | DPT_agingTimeUnit | &#8476; , >0   | 3600.0        | Determines the time unit (in secs) used for ageing the metric. Used for calculating K in the [protocol](https://datatracker.ietf.org/doc/rfc6693/) |
 
 ## SimBet
-| Parameter ID      | Valid Values      | Default Value | Description                                                      |
-| :----------------:|:-----------------:|:-------------:|:----------------------------------------------------------------:|
-| AggregationType   | MF, MR            | -             | Contact graph aggregation techniques discussed [here](http://dx.doi.org/10.1109/INFCOM.2010.5462135) |
-| Density           | &#8476; &#8712; [0,1] | -             | The target density for the contact aggregation graph  |
+| Parameter ID      | Valid Values      | Description                                                                      |
+| :----------------:|:-----------------:|:--------------------------------------------------------------------------------:|
+| AggregationType   | MF, MR            | Contact graph aggregation techniques discussed [here](http://dx.doi.org/10.1109/INFCOM.2010.5462135) |
+| Density           | &#8476; &#8712; [0,1] | The target density for the contact aggregation graph  |
 Note: By default SimBet does not use a contact graph aggregation technique. This is equivalent to setting the Density value equal  to 1.0 for both contact aggregation techniques or not using the -PROFILE option at all. 
 
 ## Bubble Rap
-| Parameter ID         | Valid Values      | Default Value | Description                                                      |
-| :-------------------:|:-----------------:|:-------------:|:----------------------------------------------------------------:|
-| familiarSetThreshold | &#8476;, >0       | -             | This parameter is discussed in the following publications: [\[1\]](http://dx.doi.org/10.1109/TMC.2010.246),[\[2\]](http://dx.doi.org/10.1145/1374618.1374652) |
-| kappa                | integer, >0       | -             | This parameter is discussed in the following publications: [\[1\]](http://dx.doi.org/10.1109/TMC.2010.246),[\[2\]](http://dx.doi.org/10.1145/1374618.1374652) |
-| multi-copy           | inter, all        | -             | This parameter enables the packet replication instead of packet forwarding. The “**inter**” value enables packet replication only when the nodes in contact belong to different communities, while the “**all**” value enables packet replication in all node encounters. |
+| Parameter ID         | Valid Values      | Description                                                                      |
+| :-------------------:|:-----------------:|:--------------------------------------------------------------------------------:|
+| familiarSetThreshold | &#8476;, >0       | This parameter is discussed in the following publications: [\[1\]](http://dx.doi.org/10.1109/TMC.2010.246),[\[2\]](http://dx.doi.org/10.1145/1374618.1374652) |
+| kappa                | integer, >0       | This parameter is discussed in the following publications: [\[1\]](http://dx.doi.org/10.1109/TMC.2010.246),[\[2\]](http://dx.doi.org/10.1145/1374618.1374652) |
+| multi-copy           | inter, all        | This parameter enables the packet replication instead of packet forwarding. The “**inter**” value enables packet replication only when the nodes in contact belong to different communities, while the “**all**” value enables packet replication in all node encounters. |
 Note: By default BubbleRap uses the single-copy routing strategy, while the other parameters should depend on the underlying contact trace. For more information please refer to [this](http://dx.doi.org/10.1145/1374618.1374652) publication.
