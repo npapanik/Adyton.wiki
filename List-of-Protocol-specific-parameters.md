@@ -19,7 +19,7 @@ This page contains a list of protocol specific parameters that can be used for a
 | :----------------:|:-----------------:|:--------------------------------------------------------------------------------:|
 | AggregationType   | MF, MR            | Contact graph aggregation techniques discussed [here](http://dx.doi.org/10.1109/INFCOM.2010.5462135) |
 | Density           | &#8476; &#8712; [0,1] | The target density for the contact aggregation graph  |
-Note: By default SimBet and SimBetTS do not use a contact graph aggregation technique. This is equivalent to setting the Density value equal  to 1.0 for both contact aggregation techniques or not using the -PROFILE option at all. 
+Note: By default SimBet and SimBetTS do not use a contact graph aggregation technique. This is equivalent to setting the Density value equal  to 1.0 for both contact aggregation techniques or not using the `-PROFILE` option at all. 
 
 ## Bubble Rap
 | Parameter ID         | Valid Values      | Description                                                                      |
