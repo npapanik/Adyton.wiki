@@ -19,4 +19,4 @@
   + [PRoPHET](https://github.com/npapanik/Adyton/wiki/PRoPHET)
   + [SimBet](https://github.com/npapanik/Adyton/wiki/SimBet)
   + [BubbleRap](https://github.com/npapanik/Adyton/wiki/BubbleRap)
-  + [Spray & Wait](https://github.com/npapanik/Adyton/wiki/SprayWait)
+  + [Spray & Wait](https://github.com/npapanik/Adyton/wiki/Spray-&-Wait)
